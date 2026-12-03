@@ -2,21 +2,18 @@
 
 data class Point(val x: Int, val y: Int)
 
-fun solve(points: Set<Point>, allowTilt: Boolean): Int {
-    var squares = 0
-    for (p1 in points) {
-        val candidates = points.filter { p2 ->
-            p2.x > p1.x && (p2.y == p1.y || (allowTilt && p2.y > p1.y)) 
-        }
-        squares += candidates.count { p2 ->
-            val xOffset = p2.x - p1.x
-            val yOffset = p2.y - p1.y
-            val p3 = Point(p1.x - yOffset, p1.y + xOffset)
-            val p4 = Point(p2.x - yOffset, p2.y + xOffset)
-            p3 in points && p4 in points
-        }
+fun Set<Point>.hasSquare(p1: Point, p2: Point): Boolean {
+    val xOffset = p2.x - p1.x
+    val yOffset = p2.y - p1.y
+    val p3 = Point(p1.x - yOffset, p1.y + xOffset)
+    val p4 = Point(p2.x - yOffset, p2.y + xOffset)
+    return contains(p3) && contains(p4)
+}
+
+fun countSquares(points: Set<Point>, yFilter: (Int, Int) -> Boolean): Int = points.sumBy { p1 ->
+    points.count { p2 ->
+        p2.x > p1.x && yFilter(p1.y, p2.y) && points.hasSquare(p1, p2)
     }
-    return squares
 }
 
 fun solve(lines: List<String>) {
@@ -25,8 +22,8 @@ fun solve(lines: List<String>) {
             if (char == '#') Point(x, y) else null 
         } 
     }.toSet()
-    println(solve(points, false))
-    println(solve(points, true))
+    println(countSquares(points) { y1, y2 -> y1 == y2 })
+    println(countSquares(points) { y1, y2 -> y1 <= y2 })
 }
 
 solve(java.io.File(args[0]).readLines())
