@@ -12,7 +12,7 @@ fun Set<Point>.hasSquare(p1: Point, p2: Point): Boolean {
 
 fun countSquares(points: Set<Point>, yFilter: (Int, Int) -> Boolean): Int = points.sumBy { p1 ->
     points.count { p2 ->
-        p2.x > p1.x && yFilter(p1.y, p2.y) && points.hasSquare(p1, p2)
+        p1.x < p2.x && yFilter(p1.y, p2.y) && points.hasSquare(p1, p2)
     }
 }
 
