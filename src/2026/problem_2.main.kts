@@ -9,9 +9,9 @@ fun distance(start: Char, end: Char): Int {
 }
 
 fun part1(instructions: String): Int {
-    var current = instructions[0]
+    var current = 'r'
     var steps = 0
-    for (next in instructions.drop(1)) {
+    for (next in instructions) {
         steps += distance(current, next)
         current = next
     }
