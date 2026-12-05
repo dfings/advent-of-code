@@ -22,7 +22,7 @@ fun findAll(buttons: List<Button>, limit: Int? = null): Set<String> {
         val newValues = buttons.map { it(value) }.filter { it.length <= 4 && seen.add(it) }
         val newPressed = pressed + 1
         if (limit == null || newPressed < limit) {
-            frontier.addAll(newValues.map { it to newPressed})
+            frontier.addAll(newValues.map { it to newPressed })
         }
     }
     return seen
