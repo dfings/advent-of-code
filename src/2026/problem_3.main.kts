@@ -1,5 +1,4 @@
 #!/usr/bin/env kotlinr
-
 data class Point(val x: Int, val y: Int)
 
 fun Set<Point>.hasSquare(p1: Point, p2: Point): Boolean {
@@ -17,11 +16,12 @@ fun countSquares(points: Set<Point>, yFilter: (Int, Int) -> Boolean): Int = poin
 }
 
 fun solve(lines: List<String>) {
-    val points = lines.flatMapIndexed { y, line -> 
-        line.mapIndexedNotNull { x, char -> 
-            if (char == '#') Point(x, y) else null 
-        } 
-    }.toSet()
+    val points =
+        lines
+            .flatMapIndexed { y, line ->
+                line.mapIndexedNotNull { x, char -> if (char == '#') Point(x, y) else null }
+            }
+            .toSet()
     println(countSquares(points) { y1, y2 -> y1 == y2 })
     println(countSquares(points) { y1, y2 -> y1 <= y2 })
 }

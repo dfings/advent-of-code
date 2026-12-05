@@ -1,5 +1,4 @@
 #!/usr/bin/env kotlinr
-
 val waypoints = "roygbv"
 
 fun distance(start: Char, end: Char): Int {

@@ -1,14 +1,13 @@
 #!/usr/bin/env kotlinr
-
 typealias Button = (String) -> String
 
-fun toButton(code: String): Button = { 
+fun toButton(code: String): Button = {
     when {
         code == "oct" -> it.toInt().toString(8)
         code == "bksp" -> if (it.length == 1) "0" else it.dropLast(1)
         code.length == 1 -> if (it == "0") code else "$it$code"
         code[0] == '*' -> (it.toInt() * code.drop(1).toInt()).toString()
-        code[0] == '/' -> (it.toInt() / code.drop(1).toInt()).toString() 
+        code[0] == '/' -> (it.toInt() / code.drop(1).toInt()).toString()
         else -> it.replace(code[0], code[3])
     }
 }
@@ -30,7 +29,7 @@ fun findAll(buttons: List<Button>, limit: Int? = null): Set<String> {
 
 fun solve(lines: List<String>) {
     val buttons = lines[0].split(" ").map { toButton(it.drop(1).dropLast(1)) }
-    println(findAll(buttons, limit=3).sumOf { it.toInt() })
+    println(findAll(buttons, limit = 3).sumOf { it.toInt() })
     println(findAll(buttons).sumOf { it.toInt() })
 }
 
