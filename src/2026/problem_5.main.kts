@@ -13,8 +13,7 @@ fun toButton(code: String): Button = {
 }
 
 fun findAll(buttons: List<Button>, limit: Int? = null): Set<String> {
-    val frontier = java.util.ArrayDeque<Pair<String, Int>>()
-    frontier.add("0" to 0)
+    val frontier = ArrayDeque(listOf("0" to 0))
     val seen = mutableSetOf<String>("0")
     while (!frontier.isEmpty()) {
         val (value, pressed) = frontier.removeFirst()
